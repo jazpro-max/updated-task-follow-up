@@ -3,7 +3,8 @@ const User = require('../models/User');
 const { getAuthUrl, getTokensFromCode } = require('../utils/googleCalendar');
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  const secret = process.env.JWT_SECRET || 'temp-dev-secret-change-later';
+  return jwt.sign({ id }, secret, {
     expiresIn: process.env.JWT_EXPIRE || '7d',
   });
 };
@@ -95,12 +96,6 @@ exports.googleCallback = async (req, res) => {
     }
 
     const tokens = await getTokensFromCode(code);
-
-    // We need the user to be logged in. In a real flow you might pass state.
-    // For simplicity, frontend will send the tokens after redirect, or we store temporarily.
-    // Better approach: frontend opens popup, or we use state param with user id.
-    // Here we just return tokens to frontend via redirect query (not ideal for production).
-    // Production: use state = jwt of user id.
 
     res.redirect(
       `${process.env.CLIENT_URL}/settings?google=success&access_token=${tokens.access_token}&refresh_token=${tokens.refresh_token || ''}&expiry=${tokens.expiry_date || ''}`
