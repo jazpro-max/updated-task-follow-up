@@ -49,14 +49,14 @@ export default function Dashboard() {
     },
     {
       title: 'Balance',
-      value: `$${finance.balance.toFixed(2)}`,
+      value: `UGX{finance.balance.toFixed(2)}`,
       icon: Wallet,
       color: 'bg-emerald-500',
       link: '/finance',
     },
     {
       title: 'Income',
-      value: `$${finance.income.toFixed(2)}`,
+      value: `UGX{finance.income.toFixed(2)}`,
       icon: TrendingUp,
       color: 'bg-green-500',
       link: '/finance',
